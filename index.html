@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shruti Wankhede - Portfolio</title>
+    
+    <!-- STEP 1: External Libraries (Don't change these) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* STEP 2: EASY TO CHANGE COLORS - Just change these values! */
+        :root {
+            --main-color: #00d4ff;        /* Main blue color - change this to your favorite color */
+            --accent-color: #eeff35;      /* Orange accent - change this too if you want */
+            --dark-bg: #0a0a0a;          /* Main dark background */
+            --darker-bg: #111111;        /* Darker background for cards */
+            --white-text: #ffffff;       /* White text color */
+            --gray-text: #b8b8b8;       /* Gray text color */
+            --border-color: #333333;     /* Border color for cards */
+        }
+
+        /* STEP 3: Basic Setup (Don't change this) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--white-text);
+            line-height: 1.6;
+        }
+
+        /* STEP 4: Navigation Bar Styling */
+        .navbar {
+            background: rgba(17, 17, 17, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--main-color) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white-text) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--main-color) !important;
+        }
+
+        /* STEP 5: Hero/Home Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            color: var(--main-color);
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            margin: 2rem 0;
+        }
+
+        /* STEP 6: Button Styling */
+        .btn-custom {
+            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* STEP 7: Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--main-color);
+            display: block;
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* STEP 8: Card Styling (for About, Projects, Contact) */
+        .card-custom {
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            border-color: var(--main-color);
+        }
+
+        /* STEP 9: Skills Section */
+        .skills {
+            background: var(--darker-bg);
+        }
+
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            background: var(--border-color);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+            border-radius: 5px;
+            width: 0;
+        }
+
+        /* STEP 10: Project Images */
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* STEP 11: Contact Cards */
+        .contact-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--main-color);
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--main-color);
+            margin-bottom: 1rem;
+        }
+
+        /* STEP 12: Footer */
+        .footer {
+            background: var(--dark-bg);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-links a {
+            color: var(--gray-text);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--main-color);
+        }
+
+        /* STEP 13: Mobile Responsive (Don't change this) */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .typing-text {
+                font-size: 1.2rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+    ==============================================
+    NAVIGATION BAR
+    ==============================================
+    TO CUSTOMIZE: Change the links and brand name
+    -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <!-- CHANGE THIS: Put your name or brand here -->
+            <a class="navbar-brand" href="#home">Shruti Wankhede</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 
+    ==============================================
+    HERO/HOME SECTION
+    ==============================================
+    TO CUSTOMIZE: Change your name, job title, and description
+    -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <!-- CHANGE THESE: Put your actual information -->
+                    <h1>Hello, I'm <span style="color: var(--main-color);">Shruti Wankhede</span></h1>
+                    <p class="typing-text">Web Developer</p>
+                    <p>I'm a passionate fresher looking to start my career in web development. I love creating beautiful and functional websites that solve real problems.</p>
+                    
+                    <!-- Buttons - you can change the text -->
+                    <div class="d-flex flex-wrap flex-md-nowrap gap-3 mt-3">
+                        <a href="#contact" class="btn-custom">Get In Touch</a>
+                        <a href="#projects" class="btn btn-outline-light">View My Work</a>
+                        <a href="resume.pdf" class="btn btn-outline-light" target="_blank">View Resume</a>
+                      </div>
+                      
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <img src="https://avatars.githubusercontent.com/u/113349372?s=400&u=974dd509cd30aa8bea05095e8edeadd7c32b9c66&v=4" alt="Shruti Wankhede" class="img-fluid rounded-circle" style="max-width: 350px; border: 2px solid var(--main-color);">
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ==============================================
+    ABOUT SECTION
+    ==============================================
+    TO CUSTOMIZE: Change all the text to describe yourself
+    -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Get to know me better</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="mb-3">Who Am I?</h3>
+                        <!-- CHANGE THIS: Write about yourself -->
+                        <p>I'm a recent graduate with a passion for web development. I enjoy turning complex problems into simple, beautiful designs. When I'm not coding, you'll find me learning new technologies or working on personal projects.</p>
+                        
+                        <!-- CHANGE THESE: Put your actual details -->
+                        <ul class="list-unstyled mt-3">
+                            <li><strong>Age:</strong> 21</li>
+                            <li><strong>Education:</strong>BE computer science</li>
+                            <li><strong>Location:</strong> Wahim,maharastra</li>
+                            <li><strong>Status:</strong> Available for hire</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="mb-3">What I Do?</h3>
+                        <!-- CHANGE THIS: Describe what you do -->
+                        <p>I specialize in front-end development with a focus on creating responsive, user-friendly websites. I'm always eager to learn new technologies and best practices in web development.</p>
+                        
+                        <div class="mt-4">
+                            <div class="row">
+                                <div class="col-6 text-center">
+                                    <i class="fas fa-code" style="font-size: 2rem; color: var(--main-color);"></i>
+                                    <h5 class="mt-2">Clean Code</h5>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--main-color);"></i>
+                                    <h5 class="mt-2">Responsive Design</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ==============================================
+    SKILLS SECTION
+    ==============================================
+    TO CUSTOMIZE: Change skills and percentages
+    HOW TO ADD NEW SKILL: Copy one skill-item div and change the name and percentage
+    -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+                <p>Technologies I work with</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <!-- SKILL 1: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML5</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SKILL 2: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>CSS3</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SKILL 3: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <!-- SKILL 4: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>jQuery</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SKILL 5: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Bootstrap</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- SKILL 6: Change name and percentage -->
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Git</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="65"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ==============================================
+    PROJECTS SECTION
+    ==============================================
+    TO CUSTOMIZE: Change project details, icons, and descriptions
+    HOW TO ADD PROJECT: Copy one col-lg-4 div and change the content
+    -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Projects</h2>
+                <p>Some of my recent work</p>
+            </div>
+            <div class="row">
+                <!-- PROJECT 1: Change icon, title, description, and technologies -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom" style="padding: 0;">
+                        <div class="project-image">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <h4>E-commerce Website</h4>
+                            <p>A responsive e-commerce website built with HTML, CSS, and JavaScript. Features include product catalog, shopping cart, and user authentication.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">HTML</span>
+                                <span class="badge bg-primary me-2">CSS</span>
+                                <span class="badge bg-primary">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROJECT 2: Change icon, title, description, and technologies -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom" style="padding: 0;">
+                        <div class="project-image">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <h4>Task Manager App</h4>
+                            <p>A simple task management application with features like add, edit, delete, and mark tasks as complete. Built with jQuery and Bootstrap.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">jQuery</span>
+                                <span class="badge bg-primary me-2">Bootstrap</span>
+                                <span class="badge bg-primary">CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROJECT 3: Change icon, title, description, and technologies -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom" style="padding: 0;">
+                        <div class="project-image">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <h4>Weather App</h4>
+                            <p>A weather application that shows current weather conditions and forecasts. Integrated with weather API and features responsive design.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">JavaScript</span>
+                                <span class="badge bg-primary me-2">API</span>
+                                <span class="badge bg-primary">CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ==============================================
+    CONTACT SECTION
+    ==============================================
+    TO CUSTOMIZE: Change your contact information
+    -->
+    <section id="contact" class="section" style="background: var(--darker-bg);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>Let's work together</p>
+            </div>
+            <div class="row">
+                <!-- EMAIL: Change your email -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>Shrutiwankhede9767@gmail.com</p>
+                    </div>
+                </div>
+                
+                <!-- PHONE: Change your phone -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone</h4>
+                        <p>+91 9325078577</p>
+                    </div>
+                </div>
+                
+                <!-- LOCATION: Change your location -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Location</h4>
+                        <p>washim,Pune</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ==============================================
+    FOOTER
+    ==============================================
+    TO CUSTOMIZE: Change social media links and your name
+    -->
+    <footer class="footer">
+        <div class="container">
+            <!-- CHANGE THESE: Put your actual social media links -->
+            <div class="social-links mb-3">
+                <a href="http://linkedin.com/in/shruti-wankhede-b45949229"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Shruti153"><i class="fab fa-github"></i></a>
+              
+            </div>
+            <!-- CHANGE THIS: Put your actual name -->
+            <p>&copy; 2024 shruti wankhede. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 
+    ==============================================
+    JAVASCRIPT LIBRARIES (Don't change these)
+    ==============================================
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 
+    ==============================================
+    CUSTOM JAVASCRIPT
+    ==============================================
+    This makes the website interactive - you don't need to change this
+    -->
+    <script>
+        // When the page loads, run this code
+        $(document).ready(function() {
+            
+            // 1. SMOOTH SCROLLING - Makes navigation links scroll smoothly
+            $('.navbar-nav a[href^="#"]').click(function(e) {
+                e.preventDefault();
+                const target = $(this.getAttribute('href'));
+                if (target.length) {
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 70
+                    }, 1000);
+                }
+            });
+
+            // 2. SKILL BAR ANIMATION - Makes skill bars fill up when you scroll to them
+            function animateSkills() {
+                $('.skill-progress').each(function() {
+                    const skillBar = $(this);
+                    const skillWidth = skillBar.data('width');
+                    const skillTop = skillBar.offset().top;
+                    const windowBottom = $(window).scrollTop() + $(window).height();
+                    
+                    if (skillTop < windowBottom && !skillBar.hasClass('animated')) {
+                        skillBar.addClass('animated');
+                        skillBar.animate({
+                            width: skillWidth + '%'
+                        }, 2000);
+                    }
+                });
+            }
+
+            // Run skill animation on page load and when scrolling
+            animateSkills();
+            $(window).scroll(animateSkills);
+
+            // 3. TYPING EFFECT - Makes the job title change automatically
+            const typingText = $('.typing-text');
+            const texts = ['Web Developer', 'Frontend Developer', 'Problem Solver', 'Creative Thinker'];
+            let currentIndex = 0;
+            
+            function typeText() {
+                const currentText = texts[currentIndex];
+                let charIndex = 0;
+                
+                // Clear text
+                typingText.text('');
+                
+                // Type characters one by one
+                const typeInterval = setInterval(function() {
+                    if (charIndex < currentText.length) {
+                        typingText.text(typingText.text() + currentText[charIndex]);
+                        charIndex++;
+                    } else {
+                        clearInterval(typeInterval);
+                        // Wait before starting next text
+                        setTimeout(function() {
+                            currentIndex = (currentIndex + 1) % texts.length;
+                            typeText();
+                        }, 2000);
+                    }
+                }, 100);
+            }
+            
+            // Start typing effect after 1 second
+            setTimeout(typeText, 1000);
+        });
+    </script>
+</body>
+</html>
